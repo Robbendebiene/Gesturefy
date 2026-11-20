@@ -18,7 +18,7 @@ body {
 
 hr {
   margin: 1.25rem 0;
-  border-bottom: 1px solid var(--borderSecond-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
 h2 {
@@ -159,7 +159,7 @@ h2 {
   display: flex;
   flex-direction: row;
   margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--borderSecond-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
 /**
@@ -191,7 +191,7 @@ h2 {
   & + .ol-section:not(.ol-section .ol-section) {
     margin-top: 1.25rem;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--borderSecond-color);
+    border-top: 1px solid var(--border-color);
   }
 
   /* space section items */
@@ -582,7 +582,7 @@ h2 {
     display: flex;
     flex-direction: row;
     padding: 1.5rem 1.5rem 1rem 1.5rem;
-    border-bottom: 1px solid var(--borderSecond-color, #EAEAEA);
+    border-bottom: 1px solid var(--border-color, #EAEAEA);
     background: var(--baseSecond-color, #FBFBFB);
 
     .popup-close-button {

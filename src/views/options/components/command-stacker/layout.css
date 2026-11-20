@@ -21,7 +21,7 @@
   }
 
   command-card {
-    border: 1px solid var(--borderSecond-color, #EAEAEA);
+    border: 1px solid var(--border-color, #EAEAEA);
     border-radius: 0.2em;
     background-color: var(--baseSecond-color, #FFF);
     transition: opacity 0.3s;

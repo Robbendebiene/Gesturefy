@@ -141,7 +141,7 @@
 
   &:not(.filtering) {
     .dropdown-group + .dropdown-group {
-      border-top: 1px solid var(--borderSecond-color, #EAEAEA);
+      border-top: 1px solid var(--border-color, #EAEAEA);
       margin-top: 0.5rem;
       padding-top: 0.5rem;
     }

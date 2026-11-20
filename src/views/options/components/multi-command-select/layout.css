@@ -20,7 +20,7 @@
   }
 
   command-card {
-    border: 1px solid var(--borderSecond-color, #EAEAEA);
+    border: 1px solid var(--border-color, #EAEAEA);
     background-color: var(--baseSecond-color, #FFF);
 
     & + command-card {
