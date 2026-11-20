@@ -2013,9 +2013,10 @@ export class PopupCustomCommandList extends mix(Command).with(ConditionalCommand
       context,
       content: dataset,
       responseHandler: async (message, close) => {
-        close();
         const command = commands[message.id];
         await command.execute(context);
+        // calling it at the end allows another popup to be opened
+        close();
       }
     });
   }
