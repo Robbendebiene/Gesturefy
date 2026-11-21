@@ -98,7 +98,7 @@
   display: flex;
   flex-direction: row;
   padding: 20px 20px 15px 20px;
-  border-bottom: 1px solid var(--borderSecond-color, #EAEAEA);
+  border-bottom: 1px solid var(--border-color, #EAEAEA);
   background: var(--baseSecond-color, #FBFBFB);
 }
 
@@ -106,7 +106,7 @@
   margin-left: auto;
   background: none;
   text-align: right;
-  font-size: 12px;
+  font-size: 0.9rem;
   font-family: Icons;
   cursor: pointer;
   color: var(--text-color, #555555);
