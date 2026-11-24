@@ -88,19 +88,43 @@ export class CommandStacker extends HTMLElement {
     const command = event.detail;
     this.#commandStack.addCommand(command);
     // Expand newly added command
-    this.#commandStackList.append(this.#buildCommandCard(command, false));
+    const commandItem = this.#buildCommandCard(command, false);
+    this.#commandStackList.append(commandItem);
+    commandItem.animate([{ opacity: 0, scale: 0.9 }, { }], {
+      duration: 300,
+      easing: 'ease',
+    });
     this.#updateButtonLabel();
     this.#updateFormValidity();
     this.#updateExecutionOverrides();
     this.#dispatchChangeEvent();
   }
 
-  #handleCommandRemoval(command, commandItem, event) {
-    this.#commandStackList.transitionChildMutations(() => {
-      const index = this.#getChildIndex(commandItem);
-      this.#commandStack.removeCommand(index);
-      commandItem.remove();
-    });
+  async #handleCommandRemoval(command, commandItem, event) {
+    const self = this;
+    function* affectedElements () {
+      for (let e = commandItem?.nextElementSibling; e; e = e.nextElementSibling) yield e;
+      yield self.#commandPicker;
+    };
+    // Calculate the exact gap created by commandItem
+    const [firstElement = commandItem] = affectedElements();
+    const shiftY = commandItem.offsetTop - firstElement.offsetTop;
+    await Promise.all([
+      commandItem.animate([{ scale: 0.9, opacity: 0 }], {
+        duration: 300,
+        easing: 'ease',
+      }).finished,
+      ...affectedElements().map(element => element.animate([
+        { translate: `0 ${shiftY}px` }
+      ], {
+        duration: 300,
+        easing: 'ease',
+      }).finished)
+    ]);
+
+    const index = this.#getChildIndex(commandItem);
+    this.#commandStack.removeCommand(index);
+    commandItem.remove();
     this.#updateButtonLabel();
     this.#updateFormValidity();
     this.#updateExecutionOverrides();
