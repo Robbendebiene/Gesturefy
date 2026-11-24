@@ -1,6 +1,7 @@
 :host {
   display: block;
   border: solid 1px var(--border-color) !important;
+  border-bottom-width: 3px !important;
   border-radius: 0.4rem;
   background-color: var(--base-color);
   box-shadow: none;
