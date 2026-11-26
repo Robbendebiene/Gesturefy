@@ -64,9 +64,12 @@ function migrateGestureFromV3ToV4(gesture) {
       case "OpenCustomURL":
       case "OpenCustomURLInNewTab":
       case "OpenCustomURLInNewWindow":
-      case "OpenCustomURLInNewPrivateWindow":
-        newGesture.commands[0].settings.alias = gesture.label;
+      case "OpenCustomURLInNewPrivateWindow": {
+        const command = newGesture.commands[0];
+        command.settings ??= {};
+        command.settings.alias = gesture.label;
         break;
+      }
     }
   }
   return newGesture;
@@ -85,7 +88,9 @@ function migrateCommandFromV3ToV4(command) {
           command,
           {
             "name": "FocusFirstTab",
-            "includePinnedTabs": true
+            "settings": {
+              "includePinnedTabs": true,
+            }
           }
         ];
       }
@@ -475,7 +480,7 @@ function migrateCommandFromV3ToV4(command) {
     case "OpenCustomURLInNewPrivateWindow":
       return [
         {
-          "name": "OpenCustomURLInNewWindow",
+          "name": "OpenCustomURL",
           "settings": {
             ...command.settings,
             "openTarget": "newWindow",
@@ -494,6 +499,15 @@ function migrateCommandFromV3ToV4(command) {
           "name": "MaximizeWindow",
         }
       ];
+      case "ToggleWindowSize":
+        return [
+          {
+            "name": "RestoreWindowSize",
+          },
+          {
+            "name": "MaximizeWindow",
+          }
+        ];
     case "TogglePin":
       return [
         {

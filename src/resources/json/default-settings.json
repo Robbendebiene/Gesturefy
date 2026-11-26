@@ -49,8 +49,13 @@
       {
         "name": "FocusRightTab",
         "settings": {
-          "cycling": true,
-          "excludeDiscarded": false
+          "excludeDiscardedTabs": false
+        }
+      },
+      {
+        "name": "FocusFirstTab",
+        "settings": {
+          "includePinnedTabs": true
         }
       }
     ],
@@ -58,9 +63,11 @@
       {
         "name": "FocusLeftTab",
         "settings": {
-          "cycling": true,
-          "excludeDiscarded": false
+          "excludeDiscardedTabs": false
         }
+      },
+      {
+        "name": "FocusLastTab"
       }
     ]
   },
