@@ -2,6 +2,10 @@ html {
   background: var(--baseSecond-color);
 }
 
+body {
+  overflow: hidden;
+}
+
 a {
   font-weight: bold;
 }
