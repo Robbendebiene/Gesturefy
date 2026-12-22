@@ -16,7 +16,7 @@ export default class Gesture {
     }
     else {
       if (!Array.isArray(pattern)) throw "The first argument must be an array.";
-      if (!command instanceof Command) throw "The second argument must be an instance of the Command class.";
+      if (!(command instanceof Command)) throw "The second argument must be an instance of the Command class.";
       if (typeof label !== "string") throw "The third argument must be of type string.";
 
       this._pattern = pattern;
@@ -68,7 +68,7 @@ export default class Gesture {
   }
 
   setCommand (value) {
-    if (!value instanceof Command) throw "The passed argument must be an instance of the Command class.";
+    if (!(value instanceof Command)) throw "The passed argument must be an instance of the Command class.";
     this._command = value;
   }
 }
